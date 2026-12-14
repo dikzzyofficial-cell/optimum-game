@@ -221,7 +221,39 @@
       window.AUDIO.unlock();
       window.AUDIO.sfxPowerupGet();
       this.hideCharacterSelect();
+      if (this.isTouchMobile()) {
+        this.tryLockLandscape(false);
+      }
       this.startNewGame(this.pendingWorldIdx);
+    }
+
+    isTouchMobile() {
+      return window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 920);
+    }
+
+    async enterMobileLandscape() {
+      await this.tryLockLandscape(true);
+    }
+
+    async tryLockLandscape(toggleIfFull = false) {
+      try {
+        if (toggleIfFull && document.fullscreenElement) {
+          if (screen.orientation && screen.orientation.unlock) {
+            try { screen.orientation.unlock(); } catch {}
+          }
+          await document.exitFullscreen();
+          return;
+        }
+        const el = document.documentElement;
+        if (!document.fullscreenElement && el.requestFullscreen) {
+          await el.requestFullscreen();
+        }
+        if (screen.orientation && screen.orientation.lock) {
+          await screen.orientation.lock('landscape');
+        }
+      } catch {
+        // iOS Safari or desktop browsers may block orientation lock; CSS responsive layout handles it gracefully
+      }
     }
 
     // ------------------------------------------------------------------------
@@ -365,7 +397,7 @@
       const next = !window.AUDIO.muted;
       window.AUDIO.setMuted(next);
       const btn = document.getElementById('btn-mute');
-      if (btn) btn.textContent = next ? '🔇 MUTED' : '🔊 AUDIO';
+      if (btn) btn.textContent = next ? '🔇' : '🔊';
     }
 
     togglePause() {

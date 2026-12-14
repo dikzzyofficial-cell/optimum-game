@@ -38,9 +38,10 @@
 
       <div class="actions">
         <button class="btn-mini btn-hero" onclick="this.blur(); window.GAME && window.GAME.openCharacterSelect(window.GAME.levelIndex)">👤 HERO</button>
+        <button id="btn-land" class="btn-mini btn-land" onclick="this.blur(); window.GAME && window.GAME.enterMobileLandscape()">⛶ MIRING</button>
         <span id="hud-form" class="form-badge">OPTI</span>
-        <button id="btn-mute" class="btn-mini" onclick="this.blur(); window.GAME && window.GAME.toggleMute()">🔊 AUDIO</button>
-        <button id="btn-pause" class="btn-mini" onclick="this.blur(); window.GAME && window.GAME.togglePause()">⏸ PAUSE</button>
+        <button id="btn-mute" class="btn-mini" onclick="this.blur(); window.GAME && window.GAME.toggleMute()">🔊</button>
+        <button id="btn-pause" class="btn-mini" onclick="this.blur(); window.GAME && window.GAME.togglePause()">⏸</button>
       </div>
     </header>
 
@@ -94,10 +95,13 @@
     </main>
 
     <footer class="controls-bar">
+      <div class="mobile-rotate-tip" onclick="window.GAME && window.GAME.enterMobileLandscape()">
+        📱 Tap sini untuk <b>Fullscreen &amp; Layar Miring (Landscape)</b>
+      </div>
       <div class="touch-pad">
         <div class="dpad">
-          <button class="pad-btn" data-action="left" aria-label="Move Left">◀</button>
-          <button class="pad-btn" data-action="right" aria-label="Move Right">▶</button>
+          <button class="pad-btn pad-dir" data-action="left" aria-label="Move Left">◀</button>
+          <button class="pad-btn pad-dir" data-action="right" aria-label="Move Right">▶</button>
         </div>
         <div class="hints">
           <span><b>ARROWS / WASD</b> Move</span>
@@ -106,7 +110,7 @@
           <span><b>P</b> Pause • <b>M</b> Mute</span>
         </div>
         <div class="ab-btns">
-          <button class="pad-btn btn-fire" data-action="run" aria-label="Sprint or Fire">RUN/FIRE</button>
+          <button class="pad-btn btn-fire" data-action="run" aria-label="Sprint or Fire">FIRE</button>
           <button class="pad-btn btn-jump" data-action="jump" aria-label="Jump">JUMP</button>
         </div>
       </div>
