@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SUPER OPTI WORLD — Optimum 16-Bit Platformer</title>
+  <meta name="description" content="Play SUPER OPTI WORLD: 5 playable Optimum Squad heroes (Opti, Sunday, Flash, Jultoshi, Capt. Oyen), 6 themed worlds, and 2 epic bosses in 16-bit retro style!" />
+  <meta property="og:title" content="SUPER OPTI WORLD — Optimum 16-Bit Platformer" />
+  <meta property="og:description" content="Choose Opti, Sunday, Flash, Jultoshi, or Capt. Oyen across 6 retro worlds + 2 boss fights!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dikzzyofficial-cell.github.io/optimum-game/" />
+  <meta property="og:image" content="https://dikzzyofficial-cell.github.io/optimum-game/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SUPER OPTI WORLD — Optimum 16-Bit Platformer" />
+  <meta name="twitter:description" content="Play as Opti, Sunday, Flash, Jultoshi, or Capt. Oyen across 6 worlds & defeat the Void Emperor!" />
+  <meta name="twitter:image" content="https://dikzzyofficial-cell.github.io/optimum-game/og-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cabinet">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>SUPER OPTI WORLD</span>
+      </div>
+
+      <div class="world-pills" aria-label="World Select">
+        <button class="pill" onclick="this.blur(); window.GAME && window.GAME.selectWorld(0)">1-1 MEADOW</button>
+        <button class="pill" onclick="this.blur(); window.GAME && window.GAME.selectWorld(1)">1-2 CORAL</button>
+        <button class="pill pill-boss" onclick="this.blur(); window.GAME && window.GAME.selectWorld(2)">1-3 TITAN</button>
+        <button class="pill" onclick="this.blur(); window.GAME && window.GAME.selectWorld(3)">1-4 KYOTO</button>
+        <button class="pill" onclick="this.blur(); window.GAME && window.GAME.selectWorld(4)">1-5 PARIS</button>
+        <button class="pill pill-boss" onclick="this.blur(); window.GAME && window.GAME.selectWorld(5)">1-6 SPACE</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn-mini btn-hero" onclick="this.blur(); window.GAME && window.GAME.openCharacterSelect(window.GAME.levelIndex)">👤 HERO</button>
+        <span id="hud-form" class="form-badge">OPTI</span>
+        <button id="btn-mute" class="btn-mini" onclick="this.blur(); window.GAME && window.GAME.toggleMute()">🔊 AUDIO</button>
+        <button id="btn-pause" class="btn-mini" onclick="this.blur(); window.GAME && window.GAME.togglePause()">⏸ PAUSE</button>
+      </div>
+    </header>
+
+    <main class="screen-wrap">
+      <div class="screen-bezel">
+        <canvas id="game-canvas" width="480" height="270" tabindex="0"></canvas>
+
+        <!-- Primary CTA Button Overlay -->
+        <button id="btn-play-cta" class="play-cta" onclick="this.blur(); window.GAME && window.GAME.handlePrimaryClick()">▶ CHOOSE HERO &amp; PLAY</button>
+
+        <!-- Character Select Overlay Modal -->
+        <div id="char-modal" class="modal hidden">
+          <div class="char-select-box">
+            <div class="modal-kicker">OPTIMUM SQUAD ROSTER</div>
+            <h2>CHOOSE YOUR HERO</h2>
+            <div id="char-grid" class="char-grid"></div>
+            <div class="char-actions">
+              <button id="btn-confirm-hero" class="btn-confirm" onclick="this.blur(); window.GAME && window.GAME.confirmHeroAndPlay()">▶ PLAY AS OPTI</button>
+            </div>
+            <div class="char-tip">Click a hero or press ◀ / ▶ + ENTER</div>
+          </div>
+        </div>
+
+        <!-- Victory Overlay Modal -->
+        <div id="victory-modal" class="modal hidden">
+          <div class="modal-card">
+            <div class="modal-kicker">ALL 6 WORLDS &amp; VOID EMPEROR CLEARED!</div>
+            <h2>OPTIMUM SQUAD VICTORY!</h2>
+            <p id="vic-hero-line" class="modal-sub">Opti Squad restored light-speed RLNC across every chain.</p>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-label">SCORE</div>
+                <div id="vic-score" class="stat-val">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">RLNC</div>
+                <div id="vic-crystals" class="stat-val">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">RANK</div>
+                <div id="vic-rank" class="stat-val rank">S</div>
+              </div>
+            </div>
+            <div class="modal-btns">
+              <a id="btn-share-x" class="btn-x" href="#" target="_blank" rel="noopener">SHARE SCORE ON X</a>
+              <button class="btn-replay" onclick="this.blur(); window.GAME && window.GAME.openCharacterSelect(0)">SWITCH HERO / REPLAY</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="touch-pad">
+        <div class="dpad">
+          <button class="pad-btn" data-action="left" aria-label="Move Left">◀</button>
+          <button class="pad-btn" data-action="right" aria-label="Move Right">▶</button>
+        </div>
+        <div class="hints">
+          <span><b>ARROWS / WASD</b> Move</span>
+          <span><b>SPACE / Z</b> Jump</span>
+          <span><b>SHIFT / X</b> Sprint &amp; RLNC Fire</span>
+          <span><b>P</b> Pause • <b>M</b> Mute</span>
+        </div>
+        <div class="ab-btns">
+          <button class="pad-btn btn-fire" data-action="run" aria-label="Sprint or Fire">RUN/FIRE</button>
+          <button class="pad-btn btn-jump" data-action="jump" aria-label="Jump">JUMP</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="sprites.js"></script>
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+  <script>
+    document.querySelectorAll('.pad-btn').forEach((btn) => {
+      const act = btn.getAttribute('data-action');
+      const down = (e) => { e.preventDefault(); btn.classList.add('pressed'); if (window.GAME) window.GAME.setVirtualInput(act, true); };
+      const up = (e) => { e.preventDefault(); btn.classList.remove('pressed'); if (window.GAME) window.GAME.setVirtualInput(act, false); };
+      btn.addEventListener('pointerdown', down);
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointerleave', up);
+      btn.addEventListener('pointercancel', up);
+    });
+  </script>
+</body>
+</html>
